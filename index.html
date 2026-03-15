@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE VOID - Space Horror Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <!-- Immersive space horror overlays -->
+    <div class="noise-overlay"></div>
+    <div class="vignette-overlay"></div>
+
+    <div class="loader-overlay">
+        <div class="loader-text glitch" data-text="SYSTEM FAILURE">SYSTEM FAILURE</div>
+        <div class="loader-subtext">Establishing emergency link...</div>
+    </div>
+
+    <!-- 3D Interactive Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <nav class="navbar scroll-reveal">
+        <div class="logo tracking-in">VOID.OS</div>
+        <ul class="nav-links">
+            <li><a href="#">Distress Signals</a></li>
+            <li><a href="#">Anomalies</a></li>
+            <li><a href="#">Archive</a></li>
+        </ul>
+        <button class="btn btn-primary danger-glow">Initialize</button>
+    </nav>
+
+    <main>
+        <!-- Fullscreen Hero -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <p class="warning-text reveal-text">CRITICAL OXYGEN DEPLETION</p>
+                <h1 class="hero-title reveal-text delay-1">SURVIVE <br><span class="highlight-blood">THE VOID</span></h1>
+                <p class="hero-subtitle reveal-text delay-2">A cinematic space horror experience. Explore abandoned stations, evade cosmic terrors, and uncover the truth.</p>
+                <div class="hero-actions reveal-text delay-3">
+                    <button class="btn btn-primary danger-glow btn-large">Enter Airlock</button>
+                    <button class="btn btn-secondary btn-large">View Camera Feeds <span class="icon">⏺</span></button>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span class="scroll-text text-flicker">DESCEND</span>
+                <div class="scroll-line blood-line"></div>
+            </div>
+        </section>
+
+        <!-- Featured Games Showcase -->
+        <section class="showcase-section">
+            <div class="container">
+                <h2 class="section-title scroll-reveal glitch-title" data-text="QUARANTINE_ZONES">QUARANTINE_ZONES</h2>
+                
+                <div class="game-grid">
+                    <!-- Game Card 1 -->
+                    <div class="game-card horror-card scroll-reveal cinematic-scale">
+                        <div class="card-image-wrapper">
+                            <img src="assets/scifi_game_cover_1773581356342.png" alt="Derelict Station" class="game-img desaturate">
+                            <div class="static-overlay"></div>
+                            <div class="glass-overlay dark-glass">
+                                <span class="tag threat-high">THREAT: CRITICAL</span>
+                                <span class="tag">Sector 4</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>Station Tartarus</h3>
+                            <p>Contact lost 72 hours ago. The rescue team's last transmission was just screaming. Navigate the pitch-black corridors.</p>
+                            <button class="btn btn-outline blood-outline">Access Logs</button>
+                        </div>
+                    </div>
+
+                    <!-- Game Card 2 -->
+                    <div class="game-card horror-card scroll-reveal cinematic-scale delay-1">
+                        <div class="card-image-wrapper">
+                            <img src="assets/fantasy_game_cover_1773581375663.png" alt="Alien Entity" class="game-img desaturate">
+                            <div class="static-overlay"></div>
+                            <div class="glass-overlay dark-glass">
+                                <span class="tag threat-unknown">THREAT: UNKNOWN</span>
+                                <span class="tag">Exoplanet X-9</span>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <h3>The Leviathan</h3>
+                            <p>An ancient biological structure discovered beneath the ice. It's waking up, and it's hungry for thermal energy.</p>
+                            <button class="btn btn-outline blood-outline">Access Logs</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Divider -->
+        <section class="divider-section scroll-reveal fade-in">
+            <div class="container text-center">
+                <h2 class="huge-text glitch-text">NO ONE CAN<br>HEAR YOU<br><span class="blood-text">SCREAM</span></h2>
+            </div>
+        </section>
+        
+        <section class="info-section">
+            <div class="container">
+                <div class="info-grid">
+                    <div class="info-text scroll-reveal slide-right">
+                        <h2 class="creepy-title">Sensory<br>Deprivation.</h2>
+                        <p>Experience true isolation with our claustrophobic sound design and pitch-black, dynamic lighting engine. Keep your flashlight charged.</p>
+                        <button class="btn btn-primary danger-glow mt-4">Read Manifest</button>
+                    </div>
+                    <div class="info-visual scroll-reveal slide-left">
+                        <div class="glass-panel warning-panel monitor-flicker">
+                            <div class="stat-row">
+                                <span class="stat-num alert">12%</span>
+                                <span class="stat-label">Hull Integrity</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-num error">OFFLINE</span>
+                                <span class="stat-label">Life Support</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-num alert">0.4m</span>
+                                <span class="stat-label">Proximity Alert</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <h2 class="footer-logo text-flicker">VOID.OS <span style="font-size:1rem;color:red;">v0.9.4 TERMINAL ERR</span></h2>
+                <div class="footer-links">
+                    <a href="#">Logs</a>
+                    <a href="#">Crew Roster</a>
+                    <a href="#">Emergency Protocols</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2099 Weyland-Yutani Corp. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
