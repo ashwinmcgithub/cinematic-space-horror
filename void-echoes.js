@@ -123,6 +123,10 @@ const stalker = {
 const canvas = document.getElementById('game-canvas');
 const ctx = canvas.getContext('2d', { alpha: false }); // Optimize for no transparency to DOM
 
+// Offscreen canvas for lighting mask
+const lightCanvas = document.createElement('canvas');
+const lightCtx = lightCanvas.getContext('2d');
+
 const uiScreenStart = document.getElementById('start-screen');
 const uiScreenGameOver = document.getElementById('game-over-screen');
 const uiScreenVictory = document.getElementById('victory-screen');
@@ -186,6 +190,8 @@ function initMap() {
 function resize() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
+    lightCanvas.width = window.innerWidth;
+    lightCanvas.height = window.innerHeight;
 }
 window.addEventListener('resize', resize);
 
@@ -602,43 +608,42 @@ function drawLighting(camX, camY) {
     const pScreenX = player.x - camX;
     const pScreenY = player.y - camY;
 
-    // Save context to draw darkness overlay
-    ctx.globalCompositeOperation = 'source-over';
+    // Save context to draw darkness overlay on offscreen canvas
+    lightCtx.globalCompositeOperation = 'source-over';
     
-    // Draw solid black overlay covering EVERYTHING initially
-    ctx.fillStyle = '#000000';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // Draw solid black overlay covering EVERYTHING on the LIGHT canvas
+    lightCtx.fillStyle = '#000000';
+    lightCtx.fillRect(0, 0, lightCanvas.width, lightCanvas.height);
 
-    // Now carve out the light using destination-out
-    ctx.globalCompositeOperation = 'destination-out';
+    // Now carve out the light using destination-out on the LIGHT canvas
+    lightCtx.globalCompositeOperation = 'destination-out';
 
     // 1. Ambient glow around player
     const ambientRadius = state.sanity > 50 ? 80 : 50; // Ambient light shrinks as sanity drops
     const ambientPulse = 1 + Math.sin(state.lastTick / 100) * 0.05 * (state.sanity < 30 ? 5 : 1); // Jitter dark when low sanity
     
-    const ambientGradient = ctx.createRadialGradient(pScreenX, pScreenY, 0, pScreenX, pScreenY, ambientRadius * ambientPulse);
+    const ambientGradient = lightCtx.createRadialGradient(pScreenX, pScreenY, 0, pScreenX, pScreenY, ambientRadius * ambientPulse);
     ambientGradient.addColorStop(0, 'rgba(0,0,0,1)');
     ambientGradient.addColorStop(0.5, 'rgba(0,0,0,0.8)');
     ambientGradient.addColorStop(1, 'rgba(0,0,0,0)');
     
-    ctx.fillStyle = ambientGradient;
-    ctx.beginPath();
-    ctx.arc(pScreenX, pScreenY, ambientRadius * ambientPulse, 0, Math.PI * 2);
-    ctx.fill();
+    lightCtx.fillStyle = ambientGradient;
+    lightCtx.beginPath();
+    lightCtx.arc(pScreenX, pScreenY, ambientRadius * ambientPulse, 0, Math.PI * 2);
+    lightCtx.fill();
 
     // 2. Flashlight Cone
     const coneLength = 350;
     const coneAngle = Math.PI / 3; // 60 degrees
 
     // Create a path for the flashlight beam
-    ctx.beginPath();
-    ctx.moveTo(pScreenX, pScreenY);
-    ctx.arc(pScreenX, pScreenY, coneLength, player.angle - coneAngle/2, player.angle + coneAngle/2, false);
-    ctx.closePath();
+    lightCtx.beginPath();
+    lightCtx.moveTo(pScreenX, pScreenY);
+    lightCtx.arc(pScreenX, pScreenY, coneLength, player.angle - coneAngle/2, player.angle + coneAngle/2, false);
+    lightCtx.closePath();
 
     // We create a gradient that fades out along the distance of the cone
-    // To do this well in canvas, radial gradient from player position
-    const coneGradient = ctx.createRadialGradient(pScreenX, pScreenY, 20, pScreenX, pScreenY, coneLength);
+    const coneGradient = lightCtx.createRadialGradient(pScreenX, pScreenY, 20, pScreenX, pScreenY, coneLength);
     coneGradient.addColorStop(0, 'rgba(0,0,0,1)');
     
     // Add flickering if low sanity
@@ -646,11 +651,12 @@ function drawLighting(camX, camY) {
     coneGradient.addColorStop(0.6, `rgba(0,0,0,${0.8 * flicker})`);
     coneGradient.addColorStop(1, 'rgba(0,0,0,0)');
 
-    ctx.fillStyle = coneGradient;
-    ctx.fill();
+    lightCtx.fillStyle = coneGradient;
+    lightCtx.fill();
 
-    // Reset compositing
+    // Finally, draw the resulting darkness mask OVER the main game canvas
     ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(lightCanvas, 0, 0);
 }
 
 // --- MAIN LOOP ---
