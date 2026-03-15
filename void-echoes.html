@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOID ECHOES - Survival Protocol</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="void-echoes.css">
+</head>
+<body>
+    <!-- Cinematic Overlays -->
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    <div id="sanity-glitch-overlay"></div>
+
+    <!-- UI Layer -->
+    <div id="ui-layer">
+        <!-- Start Screen -->
+        <div id="start-screen" class="overlay-screen active">
+            <h1 class="glitch-text" data-text="VOID ECHOES">VOID ECHOES</h1>
+            <p class="subtitle">ICARUS-7: POWER RESTORATION PROTOCOL</p>
+            <p class="instructions">WASD to move. Mouse to aim flashlight.<br>Find 3 Power Nodes. Avoid the dark.<br><span class="blood-text">Do not let it hear you.</span></p>
+            <button id="btn-start" class="btn danger-glow">Commence Protocol</button>
+            <a href="index.html" class="btn btn-outline" style="margin-top: 1rem; display: inline-block;">Abort (Return to OS)</a>
+        </div>
+
+        <!-- HUD (Hidden initially) -->
+        <div id="hud" class="hidden">
+            <div class="hud-top-left">
+                <div class="hud-item">
+                    <span class="label">NODES</span>
+                    <span id="node-count" class="value">0 / 3</span>
+                </div>
+            </div>
+            <div class="hud-bottom-left">
+                <div class="hud-item meter-container">
+                    <span class="label">SANITY</span>
+                    <div class="meter-bg"><div id="sanity-fill" class="meter-fill"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over / Win Screens -->
+        <div id="game-over-screen" class="overlay-screen hidden">
+            <h1 class="glitch-text blood-text" data-text="SIGNAL LOST">SIGNAL LOST</h1>
+            <p class="subtitle">VITAL SIGNS: TERMINATED</p>
+            <button id="btn-restart" class="btn danger-glow">Retry Protocol</button>
+        </div>
+
+        <div id="victory-screen" class="overlay-screen hidden">
+            <h1 class="glitch-text success-text" data-text="SYSTEM ONLINE">SYSTEM ONLINE</h1>
+            <p class="subtitle">POWER RESTORED. AWAITING RESCUE.</p>
+            <a href="index.html" class="btn danger-glow">Return to OS</a>
+        </div>
+    </div>
+
+    <!-- Game Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <script src="void-echoes.js"></script>
+</body>
+</html>
